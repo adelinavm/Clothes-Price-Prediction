@@ -400,7 +400,7 @@
   <!-- Price Distribution -->
   <div class="card span-2">
     <div class="card-header">
-      <span class="card-title">DISTRIBUSI HARGA</span>
+      <span class="card-title">PRICE DISTRIBUTION</span>
       <span class="card-tag">EDA</span>
     </div>
     <div class="chart-wrap" id="distChart" style="height:260px"></div>
@@ -436,7 +436,7 @@
   <!-- Model Comparison -->
   <div class="card">
     <div class="card-header">
-      <span class="card-title">PERBANDINGAN MODEL</span>
+      <span class="card-title">MODEL COMPARISON</span>
       <span class="card-tag">BASELINE vs TUNED</span>
     </div>
     <div class="chart-wrap" id="compChart" style="height:240px"></div>
@@ -446,7 +446,7 @@
   <div class="card">
     <div class="card-header">
       <span class="card-title">ANOVA P-VALUES</span>
-      <span class="card-tag">SIGNIFIKANSI FITUR</span>
+      <span class="card-tag">FEATURE SIGNIFICANCE</span>
     </div>
     <div class="chart-wrap" id="anovaChart" style="height:240px"></div>
   </div>
@@ -460,19 +460,19 @@
     <div class="chart-wrap" id="cvChart" style="height:240px"></div>
   </div>
 
-  <!-- Metrics table -->
+<!-- Metrics table -->
   <div class="card span-3">
     <div class="card-header" style="padding:14px 18px 12px">
-      <span class="card-title">TABEL PERBANDINGAN METRIK LENGKAP</span>
+      <span class="card-title">FULL METRICS COMPARISON TABLE</span>
     </div>
     <table class="comparison-table">
       <thead>
         <tr>
-          <th>Metrik</th>
+          <th>Metric</th>
           <th>Baseline LightGBM</th>
           <th>Tuned + Feature Engineering</th>
-          <th>Selisih</th>
-          <th>Interpretasi</th>
+          <th>Difference</th>
+          <th>Interpretation</th>
         </tr>
       </thead>
       <tbody>
@@ -481,35 +481,35 @@
           <td>49.85</td>
           <td>44.57 <span class="tag-better">↓ better</span></td>
           <td>-5.28</td>
-          <td>Rata-rata error prediksi turun $5</td>
+          <td>Average prediction error reduced by $5</td>
         </tr>
         <tr>
           <td>RMSE</td>
           <td>59.57</td>
           <td>51.85 <span class="tag-better">↓ better</span></td>
           <td>-7.72</td>
-          <td>Error besar lebih terkontrol</td>
+          <td>Large errors are better controlled</td>
         </tr>
         <tr>
           <td>R² Test</td>
           <td>-0.2107 <span class="tag-worse">worse than mean</span></td>
           <td>+0.0826 <span class="tag-better">↑ better</span></td>
           <td>+0.2934</td>
-          <td>+139% improvement relatif</td>
+          <td>+139% relative improvement</td>
         </tr>
         <tr>
           <td>CV R² Mean</td>
           <td>—</td>
           <td>0.0240</td>
           <td>—</td>
-          <td>Konsisten di semua fold</td>
+          <td>Consistent across all folds</td>
         </tr>
         <tr>
           <td>CV R² Std</td>
           <td>—</td>
           <td>0.0266</td>
           <td>—</td>
-          <td>Variansi relatif kecil</td>
+          <td>Relatively low variance</td>
         </tr>
       </tbody>
     </table>
@@ -520,16 +520,16 @@
 <!-- INSIGHT CARDS -->
 <div class="insights">
   <div class="insight-card warn">
-    <div class="insight-title">⚠ TEMUAN UTAMA</div>
-    <div class="insight-text">Semua fitur <strong>tidak signifikan secara statistik</strong> (ANOVA p>0.05). Dataset kemungkinan menggunakan harga yang di-generate secara acak, bukan dari proses pricing nyata.</div>
+    <div class="insight-title">⚠ KEY FINDING</div>
+    <div class="insight-text">All features are <strong>statistically insignificant</strong> (ANOVA p>0.05). The dataset likely uses randomly generated prices rather than a real-world pricing process.</div>
   </div>
   <div class="insight-card good">
-    <div class="insight-title">✓ PERBAIKAN YANG DILAKUKAN</div>
-    <div class="insight-text">Feature Engineering + Target Encoding + Optuna berhasil meningkatkan R² dari <strong>-0.21 → +0.08</strong> (139%). Bahkan di data lemah, teknik yang tepat tetap memberikan hasil lebih baik.</div>
+    <div class="insight-title">✓ WHAT WE IMPROVED</div>
+    <div class="insight-text">Feature Engineering + Target Encoding + Optuna successfully improved R² from <strong>-0.21 → +0.08</strong> (+139%). Even on weak data, the right techniques still make a measurable difference.</div>
   </div>
   <div class="insight-card info">
-    <div class="insight-title">📌 INSIGHT UNTUK INDUSTRI</div>
-    <div class="insight-text">Low R² bukan hanya kegagalan model — ini adalah <strong>sinyal bahwa fitur yang ada tidak cukup</strong>. Dalam konteks nyata, perlu fitur tambahan seperti biaya produksi, musim, dan posisi pasar.</div>
+    <div class="insight-title">📌 INDUSTRY INSIGHT</div>
+    <div class="insight-text">A low R² is not just a model failure — it's a <strong>signal that the available features are insufficient</strong>. In a real-world context, additional features such as production cost, seasonality, and market positioning would be essential.</div>
   </div>
 </div>
 
